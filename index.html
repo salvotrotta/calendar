@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario Appuntamenti</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <h1>Agenda</h1>
+      </div>
+
+      <button class="btn-new" id="btn-new-appointment">
+        <span>+</span> Nuovo Appuntamento
+      </button>
+
+      <div class="mini-calendar" id="mini-calendar"></div>
+
+      <div class="upcoming-title">Prossimi Appuntamenti</div>
+      <div class="upcoming-list" id="upcoming-list"></div>
+    </aside>
+
+    <!-- Main Calendar -->
+    <main class="main">
+      <header class="main-header">
+        <div class="nav-controls">
+          <button class="nav-btn" id="btn-prev">&#8249;</button>
+          <h2 id="current-month-year"></h2>
+          <button class="nav-btn" id="btn-next">&#8250;</button>
+        </div>
+        <div class="view-controls">
+          <button class="view-btn active" data-view="month">Mese</button>
+          <button class="view-btn" data-view="week">Settimana</button>
+          <button class="view-btn" data-view="day">Giorno</button>
+          <button class="btn-today" id="btn-today">Oggi</button>
+        </div>
+      </header>
+
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </main>
+  </div>
+
+  <!-- Modal Appointment Form -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Nuovo Appuntamento</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <form id="appointment-form">
+        <input type="hidden" id="appointment-id" />
+
+        <div class="form-group">
+          <label for="apt-title">Titolo *</label>
+          <input type="text" id="apt-title" placeholder="Es. Visita medica" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="apt-date">Data *</label>
+            <input type="date" id="apt-date" required />
+          </div>
+          <div class="form-group">
+            <label for="apt-color">Colore</label>
+            <div class="color-picker" id="color-picker">
+              <div class="color-dot active" data-color="#4F7EF7" style="background:#4F7EF7"></div>
+              <div class="color-dot" data-color="#34C784" style="background:#34C784"></div>
+              <div class="color-dot" data-color="#F7874F" style="background:#F7874F"></div>
+              <div class="color-dot" data-color="#F74F4F" style="background:#F74F4F"></div>
+              <div class="color-dot" data-color="#B44FF7" style="background:#B44FF7"></div>
+              <div class="color-dot" data-color="#F7C94F" style="background:#F7C94F"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="apt-start">Inizio *</label>
+            <input type="time" id="apt-start" required />
+          </div>
+          <div class="form-group">
+            <label for="apt-end">Fine</label>
+            <input type="time" id="apt-end" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="apt-location">Luogo</label>
+          <input type="text" id="apt-location" placeholder="Es. Studio medico, Via Roma 1" />
+        </div>
+
+        <div class="form-group">
+          <label for="apt-person">Persona / Contatto</label>
+          <input type="text" id="apt-person" placeholder="Es. Dr. Rossi" />
+        </div>
+
+        <div class="form-group">
+          <label for="apt-notes">Note</label>
+          <textarea id="apt-notes" rows="3" placeholder="Aggiungi note o dettagli..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="apt-reminder" />
+            <span>Ricordamelo (notifica browser)</span>
+          </label>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-delete hidden" id="btn-delete">Elimina</button>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="btn-cancel">Annulla</button>
+            <button type="submit" class="btn-save">Salva</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Day Detail Popover -->
+  <div class="day-popover hidden" id="day-popover">
+    <div class="popover-header">
+      <span id="popover-date"></span>
+      <button id="popover-add">+ Aggiungi</button>
+    </div>
+    <div class="popover-list" id="popover-list"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
